@@ -1,0 +1,41 @@
+name: AI Test Case Generator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pytest
+        run: pip install pytest
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Generate matrices from sample specs
+        run: |
+          python generate_cases.py specs/login-feature.md --out output --format all --llm-prompt output/login-prompt.md
+          python generate_cases.py specs/checkout-feature.csv --out output --format all
+
+      - name: Upload generated test cases
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-test-cases
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
