@@ -1,0 +1,6 @@
+feature,requirement,priority
+Checkout,Shopper can complete checkout with valid shipping and payment details,High
+Checkout,Order total equals item subtotal plus shipping and tax,High
+Checkout,Quantity per item must be between 1 and 10,Medium
+Checkout,Promo code field accepts an optional discount code,Medium
+Checkout,Guest checkout requires a valid email address for the receipt,High
